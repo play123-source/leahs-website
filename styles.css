@@ -776,6 +776,20 @@ a.card:hover {
   text-decoration: underline;
 }
 
+.footer-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.footer-instagram-icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+  flex-shrink: 0;
+}
+
 .footer-info-icon {
   color: #8a8f8c;
 }

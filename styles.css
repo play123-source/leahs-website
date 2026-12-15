@@ -15,7 +15,7 @@
 
 body {
   margin: 0;
-  font-family: "Avenir Next", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Lato, "Avenir Next", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   color: var(--text);
   background: var(--bg);
@@ -152,7 +152,7 @@ img {
     justify-items: center;
     max-width: 100%;
     gap: 1rem;
-    margin-top: 1.5rem;
+    margin-top: 1rem;
   }
 
   .home-intro-photo {
@@ -203,13 +203,18 @@ h1,
 h2,
 h3 {
   line-height: 1.2;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Lora, Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: -0.3px;
   color: #4c5751;
 }
 
 h1 {
-  font-size: clamp(2rem, 3.2vw, 3rem);
-  margin: 0 0 1rem;
+  font-size: clamp(2rem, 1.625rem + 1.25vw, 2.75rem);
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  text-wrap: balance;
+  margin: 0 auto 0.9rem;
 }
 
 .intro {
@@ -262,7 +267,7 @@ a:has(> .booking-logo) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
-  margin: 2rem auto 1.5rem;
+  margin: 4.15rem auto 1.5rem;
   max-width: 900px;
   text-align: left;
 }
@@ -385,16 +390,73 @@ a:has(> .booking-logo) {
   padding: 2.5rem 0;
 }
 
+.page-hero {
+  position: relative;
+  background: linear-gradient(
+    to bottom,
+    #e4e1dc 0%,
+    #e4e1dc 58%,
+    var(--bg) 100%
+  );
+  margin-top: -2rem;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 1.5rem 1.25rem 2.15rem;
+}
+
+.page-home {
+  position: absolute;
+  top: 1.05rem;
+  right: 1.25rem;
+  z-index: 1;
+  display: inline-flex;
+  padding: 0.35rem;
+  color: #4c5751;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.page-home:hover {
+  color: var(--brand-dark);
+}
+
+.page-hero .booking-logo,
+.page-hero .brand-logo {
+  margin: 0.15rem auto 1.65rem;
+}
+
+.home-page .page-hero {
+  padding-bottom: 1.5rem;
+}
+
+.home-page .page-hero .brand-logo {
+  margin-bottom: 0.85rem;
+}
+
+.booking-layout > .page-hero:not(:has(.services-lead)) {
+  padding-bottom: 0;
+}
+
+.booking-layout > .page-hero:not(:has(.services-lead)) + * {
+  margin-top: 0;
+}
+
 .services-lead {
-  margin: 0;
-  color: var(--muted);
+  margin: 0 auto;
+  max-width: 36rem;
+  color: #5c655e;
+  font-weight: 400;
 }
 
 .cards.services-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
-  padding-top: 1.5rem;
+  padding-top: 2rem;
+}
+
+.cards.assessments-cards {
+  padding-top: 4.15rem;
 }
 
 .services-cards .card {
@@ -414,7 +476,7 @@ a:has(> .booking-logo) {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
-  padding: 2.5rem 0 1rem;
+  padding: 4.15rem 0 1rem;
   align-items: stretch;
 }
 
@@ -456,7 +518,9 @@ a:has(> .booking-logo) {
   cursor: pointer;
   list-style: none;
   padding: 1rem 3rem 1rem 1.15rem;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Lora, Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: -0.3px;
   font-size: 1.05rem;
   line-height: 1.35;
   color: #4c5751;
@@ -566,6 +630,15 @@ a:has(> .booking-logo) {
 }
 
 @media (max-width: 700px) {
+  .page-hero {
+    padding-top: 4.25rem;
+  }
+
+  .home-page .page-hero {
+    margin-top: -1.25rem;
+    padding-top: 1.5rem;
+  }
+
   .cards.services-cards {
     grid-template-columns: 1fr;
   }
@@ -705,7 +778,7 @@ a.card:hover {
 
 .contact-map {
   width: min(70ch, 92vw);
-  margin: 0.25rem auto 1.75rem;
+  margin: 0 auto 1.75rem;
   border: 1px solid var(--border);
   border-radius: 0.8rem;
   overflow: hidden;

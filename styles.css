@@ -385,18 +385,29 @@ a:has(> .booking-logo) {
   padding: 2.5rem 0;
 }
 
-.services-cards {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+.services-lead {
+  margin: 0;
+  color: var(--muted);
+}
+
+.cards.services-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
+  padding-top: 1.5rem;
 }
 
 .services-cards .card {
-  flex: 0 1 calc(25% - 0.75rem);
-  max-width: calc(25% - 0.75rem);
-  min-width: 180px;
+  min-width: 0;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.services-cards .card h3 {
+  margin: 0 0 0.75rem;
+  min-height: 2.4em;
 }
 
 .fees-cards {
@@ -540,9 +551,8 @@ a:has(> .booking-logo) {
 }
 
 @media (max-width: 900px) {
-  .services-cards .card {
-    flex: 0 1 calc(50% - 0.5rem);
-    max-width: calc(50% - 0.5rem);
+  .cards.services-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .fees-cards {
@@ -556,15 +566,15 @@ a:has(> .booking-logo) {
 }
 
 @media (max-width: 700px) {
-  .services-cards .card {
-    flex: 1 1 100%;
-    max-width: 100%;
+  .cards.services-cards {
+    grid-template-columns: 1fr;
   }
 
   .fees-cards {
     grid-template-columns: 1fr;
   }
 
+  .services-cards .card h3,
   .fees-cards .card h3 {
     min-height: 0;
   }
